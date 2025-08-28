@@ -1,0 +1,29 @@
+package tests;
+
+import java.io.FileReader;
+import java.util.Properties;
+
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.chrome.ChromeDriver;
+import org.testng.annotations.Test;
+
+import pages.RegForm;
+
+public class RegFormTest {
+  @Test
+  public void f() {
+	  FileReader fr = new FileReader("C:\\Users\\santhosh.v\\Desktop\\Final Task\\VinothQaAcademy\\utility\\Data.properties");
+	  Properties p = new Properties();
+	  p.load(fr);
+	  
+	  WebDriver driver = new ChromeDriver();
+	  driver.get(p.getProperty("url"));
+	  driver.manage().window().maximize();
+		
+	   RegForm p1 =new RegForm(driver);
+	   Thread.sleep(10000);
+	   p1.FirstName(p.getProperty("FirstName"));
+	   p1.LastName(p.getProperty("LastName"));
+  }
+  }
+}

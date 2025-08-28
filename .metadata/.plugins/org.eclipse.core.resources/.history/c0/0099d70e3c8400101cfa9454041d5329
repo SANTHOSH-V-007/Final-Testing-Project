@@ -1,0 +1,79 @@
+package pages;
+
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.support.ui.Select;
+
+
+public class RegForm {
+	
+	WebDriver driver;
+	
+	 By firstName = By.id("vfb-5");
+	 By lastName = By.id("vfb-7");
+	 By genderMale = By.id("vfb-31-1");
+	 By genderFemale = By.id("vfb-31-2");
+	 By genderOther = By.id("vfb-31-3");
+	 By streetAddress = By.id("vfb-13-address");
+	 By city = By.id("vfb-13-city");
+	 By state = By.id("vfb-13-state");
+	 By postalCode = By.id("vfb-13-zip");
+	 By countryDropdown = By.id("vfb-13-country");
+	 By email = By.id("vfb-14");
+	 By date = By.id("vfb-18");
+  
+	 
+  public RegForm(WebDriver driver) {
+		this.driver=driver;	
+	}
+  
+  public void enterFirstName(String firstNameValue) {
+      driver.findElement(firstName).sendKeys(firstNameValue);
+  }
+
+  public void enterLastName(String lastNameValue) {
+      driver.findElement(lastName).sendKeys(lastNameValue);
+  }
+
+  public void selectGender(String gender) {
+      switch (gender.toLowerCase()) {
+          case "male":
+              driver.findElement(genderMale).click();
+              break;
+          case "female":
+              driver.findElement(genderFemale).click();
+              break;
+          case "other":
+              driver.findElement(genderOther).click();
+              break;
+      }
+  }
+ 
+  public void enterStreetAddress(String address) {
+      driver.findElement(streetAddress).sendKeys(address);
+  }
+
+  public void enterCity(String cityName) {
+      driver.findElement(city).sendKeys(cityName);
+  }
+
+  public void enterState(String stateName) {
+      driver.findElement(state).sendKeys(stateName);
+  }
+
+  public void enterPostalCode(String zipCode) {
+      driver.findElement(postalCode).sendKeys(zipCode);
+  }
+
+  public void selectCountry(String countryName) {
+      Select countrySelect = new Select(driver.findElement(countryDropdown));
+      countrySelect.selectByVisibleText(countryName);
+  }
+
+  public void enterEmail(String emailAddress) {
+      driver.findElement(email).sendKeys(emailAddress);
+  }
+
+ 
+}

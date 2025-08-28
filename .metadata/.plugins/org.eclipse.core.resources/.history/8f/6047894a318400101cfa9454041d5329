@@ -1,0 +1,56 @@
+package pages;
+
+import java.time.Duration;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.testng.annotations.Test;
+
+public class RegForm {
+	
+	WebDriver driver = null;
+	By Fn = By.id("vfb-5");
+	By Ln = By.id("vfb-7");
+	By gen=By.id("vfb-31-1");
+	By cs = By.id("vfb-20-1");
+	By StAdd = By.id("vfb-13-address");
+	By cityName = By.id("vfb-13-city");
+	By pin = By.id("vfb-13-zip");
+	By state = By.id("vfb-13-state");
+  @Test
+  public void FirstName(String input) {
+	  driver.findElement(Fn).sendKeys(input);
+	  driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
+  }
+  public void LastName(String input) {
+	  driver.findElement(Ln).sendKeys(input);
+	  driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
+  }
+  public void Gender() {
+	driver.findElement(gen).click();
+	driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
+}
+ public void Course() {
+	driver.findElement(cs).click();
+	driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
+
+}
+ public void StreatAddress(String input) {
+	driver.findElement(StAdd).sendKeys(input);
+	driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
+
+}
+ public void city(String input) {
+	driver.findElement(cityName).sendKeys(input);
+	driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
+
+}
+ public void pincode(String input) {
+	 driver.findElement(pin).sendKeys(input);
+	 driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
+}
+
+  public RegForm(WebDriver driver) {
+		this.driver=driver;
+	}
+}

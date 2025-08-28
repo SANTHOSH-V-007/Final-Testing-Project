@@ -1,0 +1,31 @@
+package tests;
+
+import java.io.FileReader;
+import java.util.Properties;
+
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.chrome.ChromeDriver;
+import org.testng.annotations.Test;
+
+import pages.RegForm;
+
+public class RegFormTest {
+  @Test
+  public void f() throws Exception {
+	  FileReader fr = new FileReader("D:\\DESKTOP\\Final Testing Project\\Final_Project\\utility\\Data.properties");
+	  Properties p = new Properties();
+	  p.load(fr);
+	  
+	  WebDriver driver = new ChromeDriver();
+	  driver.get(p.getProperty("url"));
+	  driver.manage().window().maximize();
+		
+	
+	   RegForm p1 =new RegForm(driver);
+	   Thread.sleep(10000);
+	   p1.FirstName(p.getProperty("FirstName"));
+	   p1.LastName(p.getProperty("LastName"));
+	   p1.Gender();
+	   p1.Course();
+  }
+}

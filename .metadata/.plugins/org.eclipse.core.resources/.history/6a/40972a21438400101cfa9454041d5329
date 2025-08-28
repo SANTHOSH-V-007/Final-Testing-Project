@@ -1,0 +1,26 @@
+package tests;
+
+import org.testng.annotations.Test;
+
+import base.BaseTest;
+import pages.RegForm;
+
+public class RegFormTest extends BaseTest{
+  @Test
+  public void testRegistration()  {
+	 
+	
+	   RegForm p1 = new RegForm(getDriver());
+	   
+	   p1.enterFirstName(p.getProperty("FirstName"));
+	   p1.enterLastName(p.getProperty("LastName"));
+	   p1.selectGender("Male");
+	   p1.enterStreetAddress(p.getProperty("Street_Address"));
+	   p1.enterCity(p.getProperty("City"));
+	   p1.enterPostalCode(p.getProperty("PinCode"));
+	   p1.enterState(p.getProperty("State"));
+	   p1.selectCountry(p.getProperty("Country"));
+	   p1.enterEmail("test" + System.currentTimeMillis() + "@example.com");
+       p1.enterDate("12/25/2024");
+  }
+}

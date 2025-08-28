@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<suite name="Registration Form Test Suite" verbose="2">
+    <listeners>
+        <listener class-name="org.testng.reporters.EmailableReporter"/>
+    </listeners>
+    
+    <test name="Registration Form Comprehensive Tests">
+        <classes>
+            <class name="tests.RegFormTest">
+                <methods>
+                    <include name="testAllFormFields"/>
+                    <include name="testSuccessfulRegistration"/>
+                    <include name="testRegistrationWithInvalidEmail"/>
+                    <include name="testRegistrationWithMissingFields"/>
+                    <include name="testRegistrationWithSpecialCharacters"/>
+                </methods>
+            </class>
+        </classes>
+    </test>
+</suite>

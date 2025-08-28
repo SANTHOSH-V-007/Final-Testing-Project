@@ -1,0 +1,31 @@
+package pages;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.testng.annotations.Test;
+
+public class RegForm {
+	
+	WebDriver driver = null;
+	By Fn = By.id("vfb-5");
+	By Ln = By.id("vfb-7");
+	By gen=By.id("vfb-31-1");
+	By cs = By.id("vfb-20-1");
+  @Test
+  public void FirstName(String input) {
+	  driver.findElement(Fn).sendKeys(input);
+  }
+  public void LastName(String input) {
+	  driver.findElement(Ln).sendKeys(input);
+  }
+  public void Gender() {
+	driver.findElement(gen).click();
+}
+ public void Course() {
+	driver.findElement(cs).click();
+
+}
+  public RegForm(WebDriver driver) {
+		this.driver=driver;
+	}
+}

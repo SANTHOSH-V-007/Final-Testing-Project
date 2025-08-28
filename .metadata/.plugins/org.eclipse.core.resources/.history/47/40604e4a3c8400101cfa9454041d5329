@@ -1,0 +1,30 @@
+package tests;
+
+import java.io.FileReader;
+import java.util.Properties;
+
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.chrome.ChromeDriver;
+import org.testng.annotations.Test;
+
+import base.BaseTest;
+import pages.RegForm;
+
+public class RegFormTest extends BaseTest{
+  @Test
+  public void f() throws Exception {
+	 
+	
+	   RegForm p1 =new RegForm(driver);
+	   Thread.sleep(10000);
+	   p1.FirstName(p.getProperty("FirstName"));
+	   p1.LastName(p.getProperty("LastName"));
+	   p1.Gender();
+	   p1.Course();
+	   p1.StreatAddress(p.getProperty("Street_Address"));
+	   p1.city(p.getProperty("City"));
+	   p1.pincode(p.getProperty("PinCode"));
+	   p1.state(p.getProperty("State"));
+	   p1.country(p.getProperty("Country"));
+  }
+}
